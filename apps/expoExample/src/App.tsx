@@ -7,7 +7,7 @@ import {
 } from '@lyracom/react-native-sdk-payment-module';
 import Config from '../../Config';
 import { useCallback, useLayoutEffect } from 'react';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 const styles = StyleSheet.create({
   container: {
@@ -129,13 +129,17 @@ export default function App() {
   }, []);
 
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.body}>
-        <Pressable style={styles.button} onPress={handlePay}>
-          <Text style={styles.buttonLabel}>Pay</Text>
-        </Pressable>
-      </View>
-      <Text style={styles.sdkVersionLabel}>SdkVersion : {getSDKVersion()}</Text>
-    </SafeAreaView>
+    <SafeAreaProvider>
+      <SafeAreaView style={styles.container}>
+        <View style={styles.body}>
+          <Pressable style={styles.button} onPress={handlePay}>
+            <Text style={styles.buttonLabel}>Pay</Text>
+          </Pressable>
+        </View>
+        <Text style={styles.sdkVersionLabel}>
+          SdkVersion : {getSDKVersion()}
+        </Text>
+      </SafeAreaView>
+    </SafeAreaProvider>
   );
 }
