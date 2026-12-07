@@ -24,9 +24,7 @@
       "package": "com.expoExample"
     },
     "plugins": [
-      [
-        "./plugins/withLyraPaymentSDK"
-      ],
+      "@lyracom/react-native-sdk-payment-module",
       "expo-status-bar",
       [
         "expo-splash-screen",

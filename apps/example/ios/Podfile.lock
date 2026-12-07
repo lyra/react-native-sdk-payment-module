@@ -14,18 +14,6 @@ PODS:
   - hermes-engine (260318099.0.5):
     - hermes-engine/Pre-built (= 260318099.0.5)
   - hermes-engine/Pre-built (260318099.0.5)
-  - LyraCardScan (1.0.1)
-  - LyraMaterial (1.0.12):
-    - LyraMotion
-  - LyraMotion (4.0.6)
-  - LyraPaymentSDK (4.2.2):
-    - LyraMaterial (~> 1.0.12)
-    - LyraMotion (~> 4.0.6)
-    - LyraPaymentSDK/AdditionalSDK (= 4.2.2)
-  - LyraPaymentSDK/AdditionalSDK (4.2.2):
-    - LyraCardScan
-    - LyraMaterial (~> 1.0.12)
-    - LyraMotion (~> 4.0.6)
   - RCT-Folly (2024.11.18.00):
     - RCT-Folly/Default (= 2024.11.18.00)
     - ReactNativeDependencies
@@ -1827,7 +1815,6 @@ PODS:
   - ReactNativeDependencies (0.88.1)
   - ReactNativeSdkPaymentModule (4.1.0):
     - hermes-engine
-    - LyraPaymentSDK (= 4.2.2)
     - RCTRequired
     - RCTTypeSafety
     - React-bridging
@@ -1944,13 +1931,6 @@ DEPENDENCIES:
   - ReactNativeSdkPaymentModule (from `../../..`)
   - SocketRocket (from `build/rndeps-facades/SocketRocket`)
   - Yoga (from `build/rncore-facades/Yoga`)
-
-SPEC REPOS:
-  trunk:
-    - LyraCardScan
-    - LyraMaterial
-    - LyraMotion
-    - LyraPaymentSDK
 
 EXTERNAL SOURCES:
   boost:
@@ -2139,10 +2119,6 @@ SPEC CHECKSUMS:
   fmt: ba0886e864ebb21d14c98b2e12e164b8002f5b93
   glog: 3cf7cb46f743c4bc758ae3e6d9c15bd1b4cfd6d4
   hermes-engine: 79484fc4e58f328d01b9339ef899ca633d3702ee
-  LyraCardScan: b1294015cc9b11dda3830960791490f676809f8d
-  LyraMaterial: 303a02b83b2d64fa9dc3c4d52b2f6c587ba70865
-  LyraMotion: fa3c1f1c84b4a04f529d3f97c05ad79b9c3dfd18
-  LyraPaymentSDK: 3b58458c820c90056bec6a8d72735c52dc6be23a
   RCT-Folly: 82921e585c0400eda46fac1068297aa9dfb035e4
   RCTDeprecation: c62b9b3fbf0d26b76755f3ebd1c913a4fb469dde
   RCTRequired: d0563e2484633b657976195f0543e180133afd3a
@@ -2221,10 +2197,10 @@ SPEC CHECKSUMS:
   ReactCodegen: 3840312f5071bb6b953b35a029c5c6dcf06b435e
   ReactCommon: b63ce798b898ed77c6cfdeb80b18080161f52ed5
   ReactNativeDependencies: a5164c3ebbe90d992022b5d9cbabbf770a6d7d05
-  ReactNativeSdkPaymentModule: 02165fb8fff453cba676007e2c990d93ce794450
+  ReactNativeSdkPaymentModule: 4c452a960c145119ac66c8d5847f0f0c762c40d8
   SocketRocket: 37aec555668fb852ec12e3c0de59a86ca58f0871
   Yoga: d1c536142c5ff8ec8cd856ab2a7c227a1d875c8e
 
-PODFILE CHECKSUM: 8e58bafcada36a3c5d78e530a1de34058461bcac
+PODFILE CHECKSUM: 7efdf344cbbb8dc42cc7fea4f43a044e424f585f
 
 COCOAPODS: 1.16.2
