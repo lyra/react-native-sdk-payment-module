@@ -3469,7 +3469,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@lyracom/react-native-sdk-payment-module@workspace:.":
+"@lyracom/react-native-sdk-payment-module@workspace:*, @lyracom/react-native-sdk-payment-module@workspace:.":
   version: 0.0.0-use.local
   resolution: "@lyracom/react-native-sdk-payment-module@workspace:."
   dependencies:
@@ -3499,7 +3499,7 @@ __metadata:
     typescript: "npm:^6.0.3"
   peerDependencies:
     react: "*"
-    react-native: "*"
+    react-native: ">=0.76.0"
   languageName: unknown
   linkType: soft
 
@@ -7535,6 +7535,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "expoexample@workspace:apps/expoExample"
   dependencies:
+    "@lyracom/react-native-sdk-payment-module": "workspace:*"
     "@types/react": "npm:~19.3.0"
     expo: "npm:^58.1.0"
     expo-splash-screen: "npm:~58.0.15"
