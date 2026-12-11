@@ -8,7 +8,7 @@ Documentation : https://payzen.io/fr-FR/mobp/integration_guide/react_native/
 
 ### iOS dependency management
 
-LyraPaymentSDK 4.2.2 is resolved by Swift Package Manager from
+LyraPaymentSDK 4.3.0 is resolved by Swift Package Manager from
 https://github.com/lyra/ios-sdk.git, including its transitive dependencies.
 The module uses React Native's
 `spm_dependency` helper (the examples use React Native 0.83).
@@ -44,8 +44,8 @@ be loaded at launch. No manual package addition in Xcode is needed. Repeated
 installs do not duplicate references.
 
 If your application already declares the same Swift package, its existing
-reference is reused unchanged. The module's exact `4.2.2` requirement is not
-applied to the application target, so check that your requirement allows `4.2.2`.
+reference is reused unchanged. The module's exact `4.3.0` requirement is not
+applied to the application target, so check that your requirement allows `4.3.0`.
 
 For Expo, add the module to the `plugins` array in your app configuration:
 

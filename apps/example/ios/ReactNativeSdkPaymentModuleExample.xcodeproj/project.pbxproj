@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		0C80B921A6F3F58F76C31292 /* libPods-ReactNativeSdkPaymentModuleExample.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-ReactNativeSdkPaymentModuleExample.a */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
+		68D7A913FBA22872F40D0DCE /* LyraPaymentSDK in Frameworks */ = {isa = PBXBuildFile; productRef = 3817ADC1B52630EC8801B695 /* LyraPaymentSDK */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		761780EF2CA45674006654EF /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EE2CA45674006654EF /* SceneDelegate.swift */; };
 		7DB16AE03B7FDE9BD3492C54 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
@@ -36,6 +37,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				0C80B921A6F3F58F76C31292 /* libPods-ReactNativeSdkPaymentModuleExample.a in Frameworks */,
+				68D7A913FBA22872F40D0DCE /* LyraPaymentSDK in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -123,6 +125,9 @@
 			dependencies = (
 			);
 			name = ReactNativeSdkPaymentModuleExample;
+			packageProductDependencies = (
+				3817ADC1B52630EC8801B695 /* LyraPaymentSDK */,
+			);
 			productName = ReactNativeSdkPaymentModuleExample;
 			productReference = 13B07F961A680F5B00A75B9A /* ReactNativeSdkPaymentModuleExample.app */;
 			productType = "com.apple.product-type.application";
@@ -149,6 +154,9 @@
 				Base,
 			);
 			mainGroup = 83CBB9F61A601CBA00E9B192;
+			packageReferences = (
+				B669BA5C2F7E51D9A1CB31D0 /* XCRemoteSwiftPackageReference "ios-sdk" */,
+			);
 			productRefGroup = 83CBBA001A601CBA00E9B192 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -497,6 +505,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		B669BA5C2F7E51D9A1CB31D0 /* XCRemoteSwiftPackageReference "ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/lyra/ios-sdk.git";
+			requirement = {
+				kind = exactVersion;
+				version = 4.3.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		3817ADC1B52630EC8801B695 /* LyraPaymentSDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B669BA5C2F7E51D9A1CB31D0 /* XCRemoteSwiftPackageReference "ios-sdk" */;
+			productName = LyraPaymentSDK;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 83CBB9F71A601CBA00E9B192 /* Project object */;
 }

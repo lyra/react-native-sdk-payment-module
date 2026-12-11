@@ -3,7 +3,7 @@ return if defined?(LyraPaymentSDKSPM)
 
 module LyraPaymentSDKSPM
   URL = 'https://github.com/lyra/ios-sdk.git'.freeze
-  VERSION = '4.2.2'.freeze
+  VERSION = '4.3.0'.freeze
   PRODUCT = 'LyraPaymentSDK'.freeze
   REQUIREMENT = { 'kind' => 'exactVersion', 'version' => VERSION }.freeze
 
