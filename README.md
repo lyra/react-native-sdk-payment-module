@@ -2,6 +2,23 @@
 
 A React Native module for the native (iOS and Android) Lyra Payment SDK.
 
+<!-- SDK_COMPATIBILITY_MATRIX_START -->
+## SDK Compatibility Matrix
+
+Native SDK versions declared by each React Native SDK tag from v4.0.0 onward:
+
+| React Native SDK | Android SDK | iOS SDK |
+|------------------|-------------|---------|
+| v4.0.0 | 4.0.0 | 4.0.5 |
+| v4.0.1 | 4.0.1 | 4.0.5 |
+| v4.1.0 | 4.2.0 | 4.2.2 |
+| v4.2.0 | 4.2.2 | 4.2.2 |
+| v4.2.2 | 4.2.2 | 4.3.0 |
+| v4.2.3 | 4.2.3 | 4.3.0 |
+
+> Android and iOS SDKs are versioned independently, so their versions may differ for a given React Native SDK release.
+<!-- SDK_COMPATIBILITY_MATRIX_END -->
+
 ## Installation & usage
 
 Documentation : https://payzen.io/fr-FR/mobp/integration_guide/react_native/

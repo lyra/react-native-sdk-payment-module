@@ -42,6 +42,7 @@
     "typecheck": "tsc",
     "lint": "eslint \"**/*.{js,ts,tsx}\"",
     "test": "jest",
+    "update:sdk-matrix": "node scripts/update-sdk-matrix.js",
     "release": "release-it --only-version"
   },
   "keywords": [
