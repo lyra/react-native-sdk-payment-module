@@ -6,6 +6,7 @@ project_type: node-js
 workflows:
   publish:
     steps:
+    - git-clone@8: {}
     - script@1:
         title: Check GitHub token
         inputs:
