@@ -19,12 +19,13 @@ jobs:
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
-
-      - name: Update npm
-        run: npm install -g npm@latest
+          cache: yarn
+          cache-dependency-path: yarn.lock
 
       - name: Install dependencies
-        run: npm install
+        run: |
+          corepack enable
+          yarn install --immutable
 
       - name: Dry-run package publication
         run: npm publish --dry-run
