@@ -1,0 +1,49 @@
+---
+format_version: '26'
+default_step_lib_source: https://github.com/bitrise-io/bitrise-steplib.git
+project_type: node-js
+
+workflows:
+  publish:
+    steps:
+    - script@1:
+        title: Check GitHub token
+        inputs:
+        - content: |
+            #!/usr/bin/env bash
+            set -euo pipefail
+
+            bash "$BITRISE_SOURCE_DIR/scripts/bitrise/check-github-token.sh"
+
+    - script@1:
+        title: Check Git tag parameter
+        inputs:
+        - content: |
+            #!/usr/bin/env bash
+            set -euo pipefail
+
+            bash "$BITRISE_SOURCE_DIR/scripts/bitrise/check-git-tag.sh"
+
+    - script@1:
+        title: Trigger github deploy
+        inputs:
+        - content: |
+            #!/usr/bin/env bash
+            set -euo pipefail
+
+            bash "$BITRISE_SOURCE_DIR/scripts/bitrise/trigger-github-deploy.sh"
+
+
+meta:
+  bitrise.io:
+    stack: ubuntu-noble-24.04-bitrise-2025-android
+    machine_type_id: g2.linux.medium
+
+app:
+  envs:
+  - NODEJS_PROJECT_DIR: "."
+    opts:
+      is_expand: false
+  - temp_id_1: npm
+    opts:
+      is_expand: false
