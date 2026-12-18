@@ -1,53 +1,50 @@
 ---
 format_version: '26'
 default_step_lib_source: https://github.com/bitrise-io/bitrise-steplib.git
-project_type: react-native
+project_type: node-js
+
 workflows:
-  deploy:
-    description: |
-      Runs a build on Expo Application Services (EAS).
-
-      Next steps:
-      - Configure the `Run Expo Application Services (EAS) build` Step's `Access Token` input.
-      - Check out [Getting started with Expo apps](https://docs.bitrise.io/en/bitrise-ci/getting-started/quick-start-guides/getting-started-with-expo-projects.html).
-      - For an alternative deploy workflow checkout the [(React Native) Expo: Build using Turtle CLI recipe](https://github.com/bitrise-io/workflow-recipes/blob/main/recipes/rn-expo-turtle-build.md).
+  publish:
     steps:
     - git-clone@8: {}
-    - npm@3:
-        title: npm install
+    - script@1:
+        title: Check GitHub token
         inputs:
-        - workdir: apps/expoExample
-        - command: install
-    - run-eas-build@0:
-        inputs:
-        - platform: "$PLATFORM"
-        - work_dir: apps/expoExample
-    - deploy-to-bitrise-io@3: {}
-  primary:
-    description: |
-      Installs dependencies.
+        - content: |
+            #!/usr/bin/env bash
+            set -euo pipefail
 
-      Next steps:
-      - Add tests to your project and configure the workflow to run them.
-      - Check out [Getting started with Expo apps](https://docs.bitrise.io/en/bitrise-ci/getting-started/quick-start-guides/getting-started-with-expo-projects.html).
-    steps:
-    - git-clone@8: {}
-    - restore-npm-cache@3: {}
-    - yarn@2:
-        title: yarn install
-    - save-npm-cache@1: {}
-    - deploy-to-bitrise-io@3: {}
-    triggers:
-      push:
-      - branch: main
-      pull_request:
-      - source_branch: "*"
+            bash "$BITRISE_SOURCE_DIR/scripts/bitrise/check-github-token.sh"
+
+    - script@1:
+        title: Check Git tag parameter
+        inputs:
+        - content: |
+            #!/usr/bin/env bash
+            set -euo pipefail
+
+            bash "$BITRISE_SOURCE_DIR/scripts/bitrise/check-git-tag.sh"
+
+    - script@1:
+        title: Trigger github deploy
+        inputs:
+        - content: |
+            #!/usr/bin/env bash
+            set -euo pipefail
+
+            bash "$BITRISE_SOURCE_DIR/scripts/bitrise/trigger-github-deploy.sh"
+
+
 meta:
   bitrise.io:
-    stack: osx-xcode-27.3.x
-    machine_type_id: g2.mac.medium
+    stack: ubuntu-noble-24.04-bitrise-2025-android
+    machine_type_id: g2.linux.medium
+
 app:
   envs:
-  - PLATFORM: all
+  - NODEJS_PROJECT_DIR: "."
+    opts:
+      is_expand: false
+  - temp_id_1: npm
     opts:
       is_expand: false
